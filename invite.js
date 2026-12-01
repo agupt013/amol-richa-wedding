@@ -231,7 +231,7 @@ openButton.addEventListener('click', async () => {
     card.remove();
     finishOpening();
   }
-}, { once: true });
+});
 
 const turnButton = document.querySelector('#turn');
 const envelopeTurn = document.querySelector('#envelope-turn');
@@ -268,7 +268,35 @@ turnButton.addEventListener('click', async () => {
   openButton.disabled = false;
   coverAction.disabled = false;
   coverAction.focus({ preventScroll: true });
-}, { once: true });
+});
+
+// Close the invitation and return to the sealed envelope front.
+document.querySelector('#close-envelope').addEventListener('click', () => {
+  const coverInner = cover.querySelector('.cover-inner');
+  [cover, coverInner, envelopeTurn, openButton.querySelector('.letter-slot')]
+    .forEach((element) => element.getAnimations().forEach((animation) => animation.cancel()));
+  openButton.querySelector('.letter-slot').replaceChildren();
+  cover.classList.remove('opening', 'leaving');
+  invitation.hidden = true;
+  invitation.inert = false;
+  firstCard.classList.remove('awaiting-letter');
+  document.body.classList.add('sealed');
+  openButton.hidden = true;
+  openButton.disabled = false;
+  turnButton.hidden = false;
+  turnButton.disabled = false;
+  coverAction.disabled = false;
+  cover.hidden = false;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  updateLanguage();
+  if (!reducedMotion.matches) {
+    coverInner.animate(
+      [{ opacity: 0, transform: 'translateY(18px) scale(.97)' }, { opacity: 1, transform: 'none' }],
+      { duration: 420, easing: 'cubic-bezier(.2,.65,.24,1)' },
+    );
+  }
+  turnButton.focus({ preventScroll: true });
+});
 
 const recipientParams = new URLSearchParams(window.location.search);
 const cleanRecipient = (value) => [...(value?.trim() ?? '')].slice(0, 100).join('');
