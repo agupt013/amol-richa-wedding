@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#4c1020"><meta name="description" content="A digital Indian wedding invitation with a hand-sealed envelope and a weekend of celebrations."><title>Shubh Vivah · Dr. Amol Gupta & Dr. Richa Gupta</title><link rel="stylesheet" href="style.css?v=lora-english-19"><script defer src="invite.js?v=one-active-music-17"></script></head>
+<body class="sealed">
+<audio id="wedding-music" src="wedding-music.m4a" loop autoplay preload="auto"></audio>
+<button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-label="संगीत चलाएँ">♪ <span id="music-label">संगीत</span></button>
+<div class="language-switch" role="group" aria-label="भाषा / Language">
+  <button type="button" lang="hi" data-language="hi" aria-pressed="true">हिन्दी</button>
+  <button type="button" lang="en" data-language="en" aria-pressed="false">English</button>
+</div>
+<section class="cover" id="cover" aria-label="Sealed wedding invitation">
+<div class="cover-inner">
+<div class="envelope-turn" id="envelope-turn">
+<button id="turn" class="envelope envelope-front" type="button" aria-label="लिफाफा पलटें">
+  <span class="zari" aria-hidden="true"></span>
+  <span class="corner-mandala corner-mandala-top" aria-hidden="true"></span>
+  <span class="corner-mandala corner-mandala-bottom" aria-hidden="true"></span>
+  <span class="sender">
+    <span class="cover-invocation" lang="sa-Deva">॥ श्री गणेशाय नमः ॥<br>॥ श्री दुर्गामाता नमः ॥</span>
+    <img class="ganesh-emblem ganesh-emblem--gold" src="ganesh-gold.webp" width="384" height="379" alt="Ganeshji">
+    <span class="envelope-title"><span lang="hi" class="copy-hi">परिणय बंधन</span><span lang="en" class="copy-en">Wedding Invitation</span></span>
+    <span class="envelope-divider" aria-hidden="true"></span>
+    <span class="envelope-address" id="envelope-recipient"><span id="recipient-label">प्रति,</span><span class="recipient-name-line"><span id="recipient-honorific">श्रीमान् / श्रीमती</span><span id="guest-names"></span></span></span>
+    <span class="cover-name-band"><span lang="hi" class="copy-hi">अमोल <i>संग</i> रिचा</span><span lang="en" class="copy-en">Amol <i>weds</i> Richa</span></span>
+    <time class="envelope-wedding-date" datetime="2027-01-29"><span lang="hi" class="copy-hi">२९.०१.२०२७</span><span lang="en" class="copy-en">29.01.2027</span></time>
+  </span>
+</button>
+<button id="open" hidden class="envelope envelope-back" type="button" aria-label="निमंत्रण खोलें">
+  <span class="flap-lining" aria-hidden="true"></span>
+  <span class="letter-slot" aria-hidden="true"></span>
+  <span class="pocket" aria-hidden="true"></span>
+  <span class="flap" aria-hidden="true"></span>
+  <span class="zari" aria-hidden="true"></span>
+  <span class="seal seal--monogram" aria-hidden="true"><img class="copy-hi" lang="hi" src="wedding-seal-hi.webp" alt="" width="1254" height="1254"><img class="copy-en" lang="en" src="wedding-seal-en.png" alt="" width="1254" height="1254"></span>
+</button>
+</div>
+<button class="cover-action" id="cover-action" type="button">
+  <span id="cover-prompt">लिफाफा पलटें</span><span class="cover-action-arrow" aria-hidden="true">↻</span>
+</button>
+</div>
+</section>
+<main id="invite" hidden>
+<section class="hero card-page" id="invitation"><div class="hero-copy"><p class="invocation" lang="sa-Deva">॥ श्री गणेशाय नमः ॥<br>॥ श्री दुर्गामाता नमः ॥</p><p class="hindi-card"><span lang="hi" class="copy-hi">परिणय बंधन</span><span lang="en" class="copy-en">Wedding Invitation</span></p><div class="ornament" aria-hidden="true">✧ ─── ✦ ─── ✧</div><p class="greeting"><span lang="hi" class="copy-hi">आदरणीय स्नेही स्वजन,<br>जगतजननी माँ दुर्गा की असीम अनुकम्पा से हमारे यहाँ,</span><span lang="en" class="copy-en">Dear family and friends,<br>With the boundless blessings of Mother Durga, we joyfully announce the wedding of</span></p><h1 tabindex="-1">
+<span lang="hi" class="copy-hi">डॉ. अमोल गुप्ता</span><span lang="en" class="copy-en">Dr. Amol Gupta</span>
+<small lang="en" class="credentials">(M.B.B.S, M.S. General Surgery)</small>
+<small class="family-line"><span lang="hi" class="copy-hi">सौपुत्र: स्व. सौ. राधादेवी – स्व. ॲड. मोहनलालजी गुप्ता</span><span lang="en" class="copy-en">Grandson of Late Mrs. Radhadevi – Late Adv. Mohanlalji Gupta</span><span lang="hi" class="copy-hi">सुपुत्र: सौ. सरला – ॲड. अशोक गुप्ता, यवतमाल</span><span lang="en" class="copy-en">Son of Mrs. Sarla and Adv. Ashok Gupta, Yavatmal</span></small>
+<em><span lang="hi" class="copy-hi">संग</span><span lang="en" class="copy-en">weds</span></em>
+<span lang="hi" class="copy-hi">डॉ. रिचा गुप्ता</span><span lang="en" class="copy-en">Dr. Richa Gupta</span>
+<small lang="en" class="credentials">(M.D. Panchakarma)</small>
+<small class="family-line"><span lang="hi" class="copy-hi">सौपुत्री: स्व. सौ. चंदावतीदेवी – स्व. जागेश्वरजी गुप्ता</span><span lang="en" class="copy-en">Granddaughter of Late Mrs. Chandawatidevi – Late Jageshwarji Gupta</span><span lang="hi" class="copy-hi">सुपुत्री: सौ. सीमा – डॉ. गिरीशचंद्र गुप्ता, चंद्रपुर</span><span lang="en" class="copy-en">Daughter of Sau. Seema – Dr. Girishchandra Gupta, Chandrapur</span></small>
+</h1><p class="blessing"><span lang="hi" class="copy-hi">इनका परिणयसूत्र बंधन सुनियोजित है।<br>इस पावन परिणय की सुमधुर बेला में आयोजित स्वागत समारोह में आपकी उपस्थिति एवं स्नेहिल आशीर्वाद से हमें अनुगृहीत करें।</span><span lang="en" class="copy-en">Please grace the reception celebrating this sacred union with your presence and affectionate blessings.</span></p></div>
+<div class="hero-portrait-block"><figure class="couple-portrait"><div class="arch"><img src="couple.webp" alt="Dr. Amol Gupta and Dr. Richa Gupta in traditional wedding attire" width="800" height="1200"></div></figure><div class="family-signoff">
+  <section class="family-signoff-group family-couples">
+    <h2><span lang="hi" class="copy-hi">विनयावत</span><span lang="en" class="copy-en">With warm regards</span></h2>
+    <ul>
+      <li><span lang="hi" class="copy-hi">सौ. विद्या – अरुण गुप्ता</span><span lang="en" class="copy-en">Sau. Vidya – Arun Gupta</span></li>
+      <li><span lang="hi" class="copy-hi">सौ. सरला – ॲड. अशोक गुप्ता</span><span lang="en" class="copy-en">Sau. Sarla – Adv. Ashok Gupta</span></li>
+      <li><span lang="hi" class="copy-hi">सौ. रिता – डॉ. आलोक गुप्ता</span><span lang="en" class="copy-en">Sau. Rita – Dr. Alok Gupta</span></li>
+    </ul>
+  </section>
+  <section class="family-signoff-group family-couples">
+    <h2><span lang="hi" class="copy-hi">दर्शनाभिलाषी</span><span lang="en" class="copy-en">Awaiting Your Presence</span></h2>
+    <ul>
+      <li><span lang="hi" class="copy-hi">डॉ. सौ. मेघा – डॉ. राहुल गुप्ता</span><span lang="en" class="copy-en">Dr. Mrs. Megha – Dr. Rahul Gupta</span></li>
+      <li><span lang="hi" class="copy-hi">सौ. अर्निका – सुमित गुप्ता</span><span lang="en" class="copy-en">Mrs. Arnika – Sumit Gupta</span></li>
+      <li><span lang="hi" class="copy-hi">डॉ. सौ. पद्मजा – डॉ. आकाश गुप्ता</span><span lang="en" class="copy-en">Dr. Mrs. Padmaja – Dr. Akash Gupta</span></li>
+    </ul>
+  </section>
+  <section class="family-signoff-group">
+    <h2><span lang="hi" class="copy-hi">ननिहाल पक्ष</span><span lang="en" class="copy-en">Maternal Family</span></h2>
+    <ul>
+      <li><span lang="hi" class="copy-hi">श्री सत्यनारायणजी अग्रहरि</span><span lang="en" class="copy-en">Shri. Satyanarayanji Agrahari</span></li>
+      <li><span lang="hi" class="copy-hi">श्री रविभूषणजी गुप्ता</span><span lang="en" class="copy-en">Shri. Ravibhushanji Gupta</span></li>
+      <li><span lang="hi" class="copy-hi">श्री किशोरजी अग्रवाल</span><span lang="en" class="copy-en">Shri. Kishorji Agrawal</span></li>
+      <li><span lang="hi" class="copy-hi">श्री सुभाषजी गुप्ता</span><span lang="en" class="copy-en">Shri. Subhashji Gupta</span></li>
+    </ul>
+  </section>
+<div class="family-right-column">
+  <section class="family-signoff-group family-welcoming">
+    <h2><span lang="hi" class="copy-hi">स्वागतोत्सुक</span><span lang="en" class="copy-en">Welcoming You</span></h2>
+    <ul>
+      <li><span lang="hi" class="copy-hi">राधेश्यामजी, घनश्यामजी, श्रीकांतजी, निर्मलजी,</span><span lang="en" class="copy-en">Radheshyamji, Ghanshyamji, Shrikantji, Nirmalji,</span></li>
+      <li><span lang="hi" class="copy-hi">विनोद, सौरभ, यश, नितेश, अंकित</span><span lang="en" class="copy-en">Vinod, Saurabh, Yash, Nitesh, Ankit</span></li>
+    </ul>
+  </section>
+
+</div>
+  <section class="family-signoff-group family-children">
+    <h2><span lang="hi" class="copy-hi">निहारते नयन</span><span lang="en" class="copy-en">Little Ones Awaiting You</span></h2>
+    <ul><li><span lang="hi" class="copy-hi">कु. समृद्धि, उत्कर्ष, राशि, सुहानी, खुशी, रुहान</span><span lang="en" class="copy-en">Ms. Samruddhi, Utkarsh, Rashi, Suhani, Khushi, Ruhan</span></li></ul>
+  </section>
+</div></div></section>
+<section class="card-page event-page theme-shaadi schedule-page" id="shaadi">
+<div class="event-copy">
+<span class="event-medallion" aria-hidden="true">
+  <svg class="event-art" viewBox="0 0 120 110">
+    <path class="event-icon-fill" d="M24 46q23-7 36-25 13 18 36 25l-5 6H29Z"/>
+    <path d="M32 53v27m56-27v27M24 82h72M29 89h62M40 53q7 14 20 1 13 13 20-1M37 70v10m46-10v10M60 18v-5m-4 3h8"/>
+    <path d="M49 72q6 0 11 7 5-7 11-7"/>
+  </svg>
+</span>
+<h2 tabindex="-1"><span lang="hi" class="copy-hi">मंडप, हल्दी एवं मायन</span><span lang="en" class="copy-en">Mandap, Haldi and Mayan</span></h2>
+<p class="schedule-date"><time datetime="2027-01-27"><span lang="hi" class="copy-hi">बुधवार, २७ जनवरी २०२७</span><span lang="en" class="copy-en">Wednesday, 27 January 2027</span></time></p>
+<ul class="schedule-times"><li><strong><span lang="hi" class="copy-hi">मंडप</span><span lang="en" class="copy-en">Mandap</span></strong><span><span lang="hi" class="copy-hi">सुबह ९:०० बजे</span><span lang="en" class="copy-en">9:00 AM</span></span></li><li><strong><span lang="hi" class="copy-hi">हल्दी</span><span lang="en" class="copy-en">Haldi</span></strong><span><span lang="hi" class="copy-hi">सुबह ११:०० बजे</span><span lang="en" class="copy-en">11:00 AM</span></span></li><li><strong><span lang="hi" class="copy-hi">मायन</span><span lang="en" class="copy-en">Mayan</span></strong><span><span lang="hi" class="copy-hi">दोपहर १:०० बजे</span><span lang="en" class="copy-en">1:00 PM</span></span></li><li><strong><span lang="hi" class="copy-hi">बारात निकासी</span><span lang="en" class="copy-en">Baarat Nikasi</span></strong><span><span lang="hi" class="copy-hi">शाम ४:०० बजे</span><span lang="en" class="copy-en">4:00 PM</span></span></li></ul>
+<p class="venue"><span lang="hi" class="copy-hi">हमारा निवास, पितृछाया, मारवाड़ी चौक, यवतमाल</span><span lang="en" class="copy-en">Our Residence, Pitruchaya, Marawadi Chowk, Yavatmal</span></p>
+<p class="venue-map"><a href="https://www.google.com/maps/search/?api=1&amp;query=Adv.+M.S.+Gupta+and+Associates%2C+Marwadi+Chowk%2C+Road%2C+Choti+Gujri%2C+Pangari%2C+Yavatmal%2C+Maharashtra+445001%2C+India" target="_blank" rel="noopener noreferrer"><svg class="location-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span lang="hi" class="copy-hi">View on Google Maps</span><span lang="en" class="copy-en">View on Google Maps</span></a></p>
+</div>
+<figure class="schedule-photo"><img src="portrait-edition/event-shaadi.webp" alt="फूलों से सजे मंडप के पास घोड़े पर दूल्हा" data-alt-en="Illustrated groom on a decorated horse beside a floral mandap" width="720" height="480" loading="lazy" decoding="async"><span class="photo-petals" aria-hidden="true"><i></i><i></i><i></i></span></figure>
+
+</section>
+<section class="card-page event-page theme-reception schedule-page" id="reception">
+<div class="event-copy">
+<span class="event-medallion" aria-hidden="true">
+  <svg class="event-art" viewBox="0 0 120 110">
+    <circle class="event-icon-fill" cx="48" cy="65" r="16"/>
+    <circle cx="73" cy="62" r="15"/>
+    <path class="event-icon-fill" d="m38 43 5-7h10l5 7-10 6z"/>
+    <path d="M38 43h20m15-2V28m-6 6h12m12 14v-8m-4 4h8M29 58v-8m-4 4h8"/>
+  </svg>
+</span>
+<h2 tabindex="-1"><span lang="hi" class="copy-hi">सगाई, संगीत एवं स्वागत समारोह</span><span lang="en" class="copy-en">Engagement, Sangeet &amp; Reception</span></h2>
+<p class="schedule-date"><time datetime="2027-01-28"><span lang="hi" class="copy-hi">गुरुवार, २८ जनवरी २०२७</span><span lang="en" class="copy-en">Thursday, 28 January 2027</span></time></p>
+<ul class="schedule-times"><li><strong><span lang="hi" class="copy-hi">सगाई</span><span lang="en" class="copy-en">Engagement</span></strong><span><span lang="hi" class="copy-hi">सुबह ११:०० बजे</span><span lang="en" class="copy-en">11:00 AM</span></span></li><li><strong><span lang="hi" class="copy-hi">संगीत</span><span lang="en" class="copy-en">Sangeet</span></strong><span><span lang="hi" class="copy-hi">दोपहर १:०० से शाम ५:०० बजे तक</span><span lang="en" class="copy-en">1:00–5:00 PM</span></span></li><li><strong><span lang="hi" class="copy-hi">स्वागत समारोह</span><span lang="en" class="copy-en">Reception</span></strong><span><span lang="hi" class="copy-hi">शाम ७:०० से ११:०० बजे तक</span><span lang="en" class="copy-en">7:00–11:00 PM</span></span></li></ul>
+<p class="venue"><span lang="hi" class="copy-hi">होटल वेनेशियन, जांब रोड, यवतमाल</span><span lang="en" class="copy-en">Hotel Venetian, Jamb Road Yavatmal</span></p>
+<p class="venue-map"><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Venetian+Hotel%2C+9446%2BGM9%2C+Nagpur-Yavatmal+Highway%2C+Square%2C+Jamb.%2C+Yavatmal%2C+Maharashtra+445002%2C+India" target="_blank" rel="noopener noreferrer"><svg class="location-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span lang="hi" class="copy-hi">View on Google Maps</span><span lang="en" class="copy-en">View on Google Maps</span></a></p>
+</div>
+<figure class="schedule-photo"><img src="portrait-edition/event-reception.webp" alt="फूलों से सजे मंच पर नृत्य करते वर और वधू" data-alt-en="Illustrated bride and groom dancing on a floral stage" width="720" height="480" loading="lazy" decoding="async"><span class="photo-petals" aria-hidden="true"><i></i><i></i><i></i></span></figure>
+
+</section>
+<section class="card-page event-page theme-shaadi schedule-page" id="phera">
+<div class="event-copy">
+<span class="event-medallion" aria-hidden="true">
+  <svg class="event-art" viewBox="0 0 120 110">
+    <path class="event-icon-fill" d="M47 67q-8-10 0-21 0 6 6 9-1-14 10-27-2 11 7 21 9 10 3 18Z"/>
+    <path d="M58 68q-5-7 4-15 6 8 2 15M40 70h40l-5 11H45Zm9 11-4 7h30l-4-7"/>
+    <path d="M33 56c-19 6-17 20 3 25m-3-31 2 6-7 3m59-3c19 6 17 20-3 25m6 3-7-2 3-6"/>
+  </svg>
+</span>
+<h2 tabindex="-1"><span lang="hi" class="copy-hi">द्वारचार एवं पाणिग्रहण</span><span lang="en" class="copy-en">Dwarchar and Panigrahan</span></h2>
+<p class="schedule-date"><time datetime="2027-01-29"><span lang="hi" class="copy-hi">शुक्रवार, २९ जनवरी २०२७</span><span lang="en" class="copy-en">Friday, 29 January 2027</span></time></p>
+<ul class="schedule-times"><li><strong><span lang="hi" class="copy-hi">द्वारचार</span><span lang="en" class="copy-en">Dwarchar</span></strong><span><span lang="hi" class="copy-hi">सुबह ९:०० बजे</span><span lang="en" class="copy-en">9:00 AM</span></span></li><li><strong><span lang="hi" class="copy-hi">पाणिग्रहण</span><span lang="en" class="copy-en">Panigrahan</span></strong><span><span lang="hi" class="copy-hi">दोपहर १२:०० बजे</span><span lang="en" class="copy-en">12:00 PM</span></span></li></ul>
+<p class="venue"><span lang="hi" class="copy-hi">होटल वेनेशियन, जांब रोड, यवतमाल</span><span lang="en" class="copy-en">Hotel Venetian, Jamb Road Yavatmal</span></p>
+<p class="venue-map"><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Venetian+Hotel%2C+9446%2BGM9%2C+Nagpur-Yavatmal+Highway%2C+Square%2C+Jamb.%2C+Yavatmal%2C+Maharashtra+445002%2C+India" target="_blank" rel="noopener noreferrer"><svg class="location-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span lang="hi" class="copy-hi">View on Google Maps</span><span lang="en" class="copy-en">View on Google Maps</span></a></p>
+</div>
+<figure class="schedule-photo"><img src="portrait-edition/event-phera.webp" alt="पवित्र अग्नि के चारों ओर फेरे लेते वर और वधू" data-alt-en="Illustrated bride and groom taking pheras around the sacred fire" width="720" height="480" loading="lazy" decoding="async"><span class="photo-petals" aria-hidden="true"><i></i><i></i><i></i></span></figure>
+
+</section>
+<footer><div class="closing-signoff"><span lang="hi" class="copy-hi">सादर<br>सौ. विद्या – अरुण गुप्ता<br>सौ. सरला – ॲड. अशोक गुप्ता<br>सौ. रिता – डॉ. आलोक गुप्ता<br>एवं समस्त गुप्ता परिवार</span><span lang="en" class="copy-en">With warm regards<br>Sau. Vidya – Arun Gupta<br>Sau. Sarla – Adv. Ashok Gupta<br>Sau. Rita – Dr. Alok Gupta<br>and the Gupta family</span></div></footer>
+</main></body></html>
