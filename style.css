@@ -1170,3 +1170,12 @@ html[lang="hi"] .close-envelope { font-family: system-ui, sans-serif; }
     radial-gradient(circle at calc(100% - var(--cut-c)) calc(100% - var(--cut-c)), transparent var(--cut-r), #000 calc(var(--cut-r) + .5px));
   mask-composite: intersect;
 }
+
+/* Phones: the event picture sits below the text, so shrink it and lift it clear
+   of the bottom-right corner mandala. */
+@media (max-width: 670px) {
+  .schedule-page .schedule-photo {
+    width: 80%; justify-self: center;
+    margin-bottom: 38px;
+  }
+}
