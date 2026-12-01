@@ -1027,11 +1027,10 @@ html[lang="hi"] .hero .family-line > .copy-en,
 html[lang="en"] .hero .family-line > .copy-hi { display: none; }
 html[lang="en"] .family-signoff-group h2 > span::before,
 html[lang="en"] .family-signoff-group h2 > span::after {
-  content: "•" / ""; font-family: Georgia, serif; font-style: normal;
-  font-size: .55em; vertical-align: .15em; color: #dcb575;
+  content: "···" / ""; font-style: normal;
 }
-html[lang="en"] .family-signoff-group h2 > span::before { margin-inline-end: .55em; }
-html[lang="en"] .family-signoff-group h2 > span::after { margin-inline-start: .55em; }
+html[lang="en"] .family-signoff-group h2 > span::before { margin-inline-end: .18em; }
+html[lang="en"] .family-signoff-group h2 > span::after { margin-inline-start: .18em; }
 
 html[lang="hi"] .hero h1 > .copy-hi,
 html[lang="en"] .hero h1 > .copy-en { line-height: 1.12; }
