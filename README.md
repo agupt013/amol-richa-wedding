@@ -56,6 +56,20 @@ Music attempts to start automatically; browser rules may require the first tap. 
 
 ## Personalized invitations
 
+### Short guest codes (recommended)
+
+Add a row to `guests.csv` with a short code plus the English and Hindi names:
+
+```csv
+code,name_en,name_hi
+amol,Dr. Amol Gupta,डॉ. अमोल गुप्ता
+"sharma",Mr. & Mrs. Sharma,श्री एवं श्रीमती शर्मा
+```
+
+Then share `amolgotrich.com/?g=amol`. Codes are not case-sensitive. Wrap a name in double quotes if it contains a comma. Save the file as UTF-8 (in Excel: *CSV UTF-8*). Note that `guests.csv` is publicly viewable on the site.
+
+### Names in the link
+
 Append a guest name to your published URL:
 
 `https://amolgotrich.com/?to=Dr.%20Amol%20Gupta`

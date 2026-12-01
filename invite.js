@@ -289,6 +289,50 @@ function updateRecipient() {
 }
 if (hasRecipient) turnButton.setAttribute('aria-describedby', 'envelope-recipient');
 
+// Short guest links: ?g=CODE looks up names in guests.csv (columns: code, name_en, name_hi).
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let field = '';
+  let quoted = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const char = text[i];
+    if (quoted) {
+      if (char === '"' && text[i + 1] === '"') { field += '"'; i += 1; }
+      else if (char === '"') quoted = false;
+      else field += char;
+    } else if (char === '"') quoted = true;
+    else if (char === ',') { row.push(field); field = ''; }
+    else if (char === '\n' || char === '\r') {
+      if (char === '\r' && text[i + 1] === '\n') i += 1;
+      row.push(field); rows.push(row); row = []; field = '';
+    } else field += char;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+const guestCode = recipientParams.get('g')?.trim().toLowerCase();
+if (guestCode && !hasRecipient) {
+  fetch('guests.csv', { cache: 'no-cache' })
+    .then((response) => (response.ok ? response.text() : ''))
+    .then((text) => {
+      const [header = [], ...rows] = parseCsv(text.replace(/^﻿/, ''));
+      const column = (name) => header.findIndex((cell) => cell.trim().toLowerCase() === name);
+      const codeIndex = column('code');
+      const enIndex = column('name_en');
+      const hiIndex = column('name_hi');
+      if (codeIndex < 0) return;
+      const guest = rows.find((cells) => cells[codeIndex]?.trim().toLowerCase() === guestCode);
+      if (!guest) return;
+      recipientNames.en = cleanRecipient(guest[enIndex]);
+      recipientNames.hi = cleanRecipient(guest[hiIndex]);
+      if (!recipientNames.en && !recipientNames.hi) return;
+      turnButton.setAttribute('aria-describedby', 'envelope-recipient');
+      updateRecipient();
+    })
+    .catch(() => {});
+}
+
 const artwork = new URLSearchParams(window.location.search).get('art');
 if (artwork === 'original' || artwork === 'clean') {
   invitation.querySelectorAll('.schedule-photo img').forEach((photo) => {
