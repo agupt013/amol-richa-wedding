@@ -1103,3 +1103,15 @@ html[lang="en"] .envelope-front .envelope-stamp {
 }
 .closing-signoff .signoff-phone::before { content: "☏ " / ""; color: #dfba79; }
 .closing-signoff .signoff-phone:hover { color: #f5d092; border-bottom-style: solid; }
+
+/* Larger "Sadar / With Warm Regards" title with dot ornaments, matching the family headings. */
+.closing-signoff .signoff-title {
+  display: block; margin: 0 0 .45em;
+  color: #f5c477; font-size: 1.45em; line-height: 1.3;
+}
+html[lang="hi"] .closing-signoff .signoff-title { font-family: "Yatra One", "Kohinoor Devanagari", serif; }
+html[lang="en"] .closing-signoff .signoff-title {
+  font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-style: italic; color: #f5d092;
+}
+.closing-signoff .signoff-title::before { content: "···" / ""; margin-inline-end: .18em; font-style: normal; }
+.closing-signoff .signoff-title::after { content: "···" / ""; margin-inline-start: .18em; font-style: normal; }
