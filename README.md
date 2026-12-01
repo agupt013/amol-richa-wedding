@@ -22,9 +22,9 @@ git push -u origin main
 
 ## Connect your domain
 
-Use the domain you own; no domain has been preconfigured in this export.
+This site is configured for **amolgotrich.com** (see the `CNAME` file in the repository root).
 
-1. In repository Settings → Pages → Custom domain, enter your domain (without `https://`) and Save. GitHub creates a `CNAME` file. Pull that commit before your next local push.
+1. In repository Settings → Pages → Custom domain, confirm `amolgotrich.com` is set (the committed `CNAME` file sets it automatically) and Save.
 2. At your domain provider, set these DNS records for the root domain:
 
 | Type | Host/name | Value |
@@ -33,9 +33,9 @@ Use the domain you own; no domain has been preconfigured in this export.
 | A | @ | 185.199.109.153 |
 | A | @ | 185.199.110.153 |
 | A | @ | 185.199.111.153 |
-| CNAME | www | YOUR-USERNAME.github.io |
+| CNAME | www | agupt013.github.io |
 
-Replace YOUR-USERNAME with your GitHub username. The www target contains no repository name or `https://`. Replace conflicting root-domain website records; preserve email records.
+The www target contains no repository name or `https://`. Replace conflicting root-domain website records; preserve email records.
 3. Wait for the DNS check, then enable Enforce HTTPS when available. DNS and certificate setup can take up to 24 hours.
 
 Official instructions:
@@ -58,11 +58,11 @@ Music attempts to start automatically; browser rules may require the first tap. 
 
 Append a guest name to your published URL:
 
-`https://YOUR-DOMAIN/?to=Dr.%20Amol%20Gupta`
+`https://amolgotrich.com/?to=Dr.%20Amol%20Gupta`
 
 For separate Hindi/English names use `to_hi` and `to_en`, for example:
 
-`https://YOUR-DOMAIN/?to_en=Dr.%20Amol%20Gupta&to_hi=डॉ.%20अमोल%20गुप्ता`
+`https://amolgotrich.com/?to_en=Dr.%20Amol%20Gupta&to_hi=डॉ.%20अमोल%20गुप्ता`
 
 Without a name, the envelope keeps the blank recipient line. Relative asset paths work on both a GitHub project URL and a custom domain.
 
