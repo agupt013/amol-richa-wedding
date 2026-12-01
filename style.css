@@ -1175,7 +1175,14 @@ html[lang="hi"] .close-envelope { font-family: system-ui, sans-serif; }
    of the bottom-right corner mandala. */
 @media (max-width: 670px) {
   .schedule-page .schedule-photo {
-    width: 80%; justify-self: center;
-    margin-bottom: 38px;
+    width: 95%; justify-self: center;
+    margin-bottom: 54px;
   }
 }
+
+/* Match the envelope's corner mandalas to the full-strength gold used on the cards. */
+.envelope-front .corner-mandala { opacity: 1; }
+
+/* Card frame lines use the same gold as the envelope's zari border. */
+.card-page::before { border-color: #e6be80cf; }
+.card-page::after { border-color: #efc98f65; }
