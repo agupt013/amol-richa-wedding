@@ -1094,3 +1094,12 @@ html[lang="en"] .envelope-front .envelope-stamp {
   font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-style: italic;
   font-size: clamp(.66rem, 2.9cqw, 1.12rem); letter-spacing: .04em;
 }
+
+/* Contact numbers in the closing "Sadar" block. */
+.closing-signoff .signoff-phone {
+  display: inline-block; margin-bottom: .35em;
+  color: #e7cda6; font: 400 .82em/1.5 "Lora", Georgia, serif; letter-spacing: .04em;
+  text-decoration: none; border-bottom: 1px dotted #d4ad6a88;
+}
+.closing-signoff .signoff-phone::before { content: "☏ " / ""; color: #dfba79; }
+.closing-signoff .signoff-phone:hover { color: #f5d092; border-bottom-style: solid; }
