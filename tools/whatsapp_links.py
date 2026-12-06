@@ -30,7 +30,7 @@ Please open your invitation here:
 {link}
 
 With warm regards,
-Sau. Sarla-Adv. Ashok Gupta and family, Yavatmal"""
+Sau. Sarla - Adv. Ashok Gupta and family, Yavatmal"""
 
 
 def to_india(num):
