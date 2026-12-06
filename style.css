@@ -1099,6 +1099,12 @@ html[lang="en"] .cta {
   content: "✦" / ""; position: absolute; bottom: 3%; left: 50%; transform: translateX(-50%);
   font-size: .62em; color: #f3c983cc;
 }
+/* Yatra One puts the anusvara of निमंत्रण over त्र; draw the dot over म instead. */
+.stamp-anusvara { position: relative; }
+.stamp-anusvara::after {
+  content: ""; position: absolute; left: 50%; top: .18em; transform: translateX(-50%);
+  width: .12em; height: .12em; border-radius: 50%; background: currentColor;
+}
 html[lang="en"] .envelope-front .envelope-stamp {
   font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-style: italic;
   font-size: clamp(.5rem, 2.3cqw, .95rem); letter-spacing: .02em;
