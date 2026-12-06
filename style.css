@@ -1186,3 +1186,34 @@ html[lang="hi"] .close-envelope { font-family: system-ui, sans-serif; }
 /* Card frame lines use the same gold as the envelope's zari border. */
 .card-page::before { border-color: #e6be80cf; }
 .card-page::after { border-color: #efc98f65; }
+
+/* Tall (portrait) envelope */
+.cover-inner { width: min(100%, 430px, max(216px, calc((100svh - 150px) * .7))); }
+.envelope-turn .envelope { aspect-ratio: .7; }
+.envelope-front .sender { padding: 9% 8% 9%; gap: clamp(4px, 2cqw, 12px); }
+.envelope-front .cover-invocation { font-size: clamp(.65rem, 3.1cqw, .95rem); }
+.envelope-front .ganesh-emblem--gold { width: clamp(52px, 21cqw, 104px); margin-block: 2cqw; }
+.envelope-front .envelope-title { font-size: clamp(1.6rem, 9.5cqw, 3rem); }
+.envelope-front .envelope-address { flex: 0 0 auto; margin-block: auto; font-size: clamp(.8rem, 4.4cqw, 1.35rem); }
+#recipient-label { font-size: clamp(.7rem, 3.6cqw, 1rem); }
+.envelope-front .cover-name-band { font-size: clamp(1.05rem, 6.4cqw, 2rem); }
+.envelope-front .envelope-wedding-date { font-size: clamp(.8rem, 3.8cqw, 1.2rem); }
+.envelope-back .flap { inset: 0 0 52%; }
+.envelope-back .flap-lining { inset: 0 0 55%; }
+.opening .envelope-back .pocket { clip-path: polygon(0 0, 12% 6%, 50% 24%, 88% 6%, 100% 0, 100% 100%, 0 100%); }
+.envelope-back .seal { top: 45%; }
+.envelope-back .pocket::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 50 54 100 100' fill='none' stroke='%23e6a971' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  opacity: .4;
+}
+.envelope-front .sender { padding-bottom: 17%; }
+/* Back of tall envelope: lighter top flap with a soft shadow, simple pocket folds */
+.envelope-back .flap::after { background: linear-gradient(172deg, #a5526b, #7a2840 55%, #66203a); }
+.envelope-back .pocket::after {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 50 56 100 100' fill='none' stroke='%23f0c48a' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V5L50 47 0 5Z' fill='%23200610'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  opacity: .35;
+  filter: blur(.5px);
+}
+.opening .envelope-back .pocket::after { opacity: 0; transition: opacity .2s; }
