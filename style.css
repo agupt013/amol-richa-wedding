@@ -1217,3 +1217,12 @@ html[lang="hi"] .close-envelope { font-family: system-ui, sans-serif; }
   filter: blur(.5px);
 }
 .opening .envelope-back .pocket::after { opacity: 0; transition: opacity .2s; }
+/* Seal sits exactly where the flap tip and pocket folds meet (50%) */
+.envelope-back .flap { inset: 0 0 46.2%; }
+.envelope-back .flap-lining { inset: 0 0 49%; }
+.envelope-back .seal { top: 50%; }
+.envelope-back .pocket::after {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 50 50 100 100' fill='none' stroke='%23f0c48a' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V5L50 52.5 0 5Z' fill='%23200610'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
