@@ -1232,3 +1232,11 @@ html[lang="hi"] .close-envelope { font-family: system-ui, sans-serif; }
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 50 50 100 100' fill='none' stroke='%23f0c48a' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V5L50 52.5 0 5Z' fill='%23200610'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
+/* Small gold label before each event address */
+.venue .venue-label {
+  display: inline-block; margin-right: .45em; padding-right: .55em;
+  border-right: 1px solid #e2b06a88;
+  color: #e9b56c; font-size: .78em; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; vertical-align: .08em;
+}
+html[lang="hi"] .venue .venue-label { letter-spacing: .02em; font-size: .86em; }
