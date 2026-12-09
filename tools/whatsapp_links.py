@@ -4,6 +4,8 @@
 What it does:
   1. Rewrites the mobile column of guest-links.csv as Indian numbers:
      9422169911  ->  +919422169911   (several numbers stay separated by " / ")
+  3. Writes whatsapp-links.xlsx (one row per number, keeps your "Sent?"
+     marks) if openpyxl is installed:  pip install openpyxl
   2. Writes whatsapp-send.html: one row per guest with a button for each
      number. Clicking a button opens WhatsApp with the invitation message
      already typed; press Send in WhatsApp. Tick "sent" to keep track.
@@ -20,6 +22,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 LINKS = ROOT / "guest-links.csv"
 OUT = ROOT / "whatsapp-send.html"
+XLSX = ROOT / "whatsapp-links.xlsx"
 
 # {name} = guest name without the city, {link} = their invitation link.
 MESSAGE = """Namaste {name},
@@ -64,7 +67,7 @@ def main():
         good = [n for n in nums if n.startswith("+91")]
         name = r["name"].rsplit(",", 1)[0].strip()
         text = MESSAGE.format(name=name, link=r["link"])
-        items.append((r["code"], r["name"], good, text))
+        items.append((r["code"], r["name"], good, text, r.get("source", "")))
 
     with LINKS.open("w", encoding=enc, newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
@@ -72,7 +75,7 @@ def main():
         w.writerows(rows)
 
     trs = []
-    for code, name, nums, text in items:
+    for code, name, nums, text, _src in items:
         btns = "".join(
             f'<a class="wa" target="_blank" rel="noopener" '
             f'href="https://wa.me/{n[1:]}?text={quote(text)}">{n[:3]} {n[3:8]} {n[8:]}</a>'
@@ -115,10 +118,55 @@ upd();
 </script></body></html>
 """, encoding="utf-8")
 
+    write_xlsx(items)
     print(f"Updated {LINKS.name}: {len(rows)} guests, numbers as +91")
     print(f"Wrote {OUT}")
     if problems:
         print("Check these numbers (left unchanged):", *problems, sep="\n  ")
+
+
+def write_xlsx(items):
+    """Spreadsheet version of the send list; keeps "Sent?" marks from the old file."""
+    try:
+        import openpyxl
+        from openpyxl.styles import Alignment, Font, PatternFill
+    except ImportError:
+        print(f"Skipped {XLSX.name}: install openpyxl to make it (pip install openpyxl)")
+        return
+    sent = {}
+    if XLSX.exists():
+        old = openpyxl.load_workbook(XLSX).active
+        head = [c.value for c in old[1]]
+        if "Sent?" in head:
+            ci, si, mi = head.index("Code"), head.index("Sent?"), head.index("Mobile")
+            for row in old.iter_rows(min_row=2, values_only=True):
+                if row[si] not in (None, ""):
+                    sent[(row[ci], row[mi])] = row[si]
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "WhatsApp"
+    head = ["Code", "Guest", "Mobile", "Invite Link", "WhatsApp Link", "Message", "Sent?", "Source"]
+    ws.append(head)
+    for c in ws[1]:
+        c.font = Font(bold=True, color="FFFFFF")
+        c.fill = PatternFill("solid", fgColor="541323")
+    for code, name, nums, text, src in items:
+        for n in nums or [""]:
+            ws.append([code, name, n, f"https://amolgotrich.com/?g={code}",
+                       "Send on WhatsApp" if n else "no number", text, sent.get((code, n), ""), src])
+            r = ws.max_row
+            if n:
+                cell = ws.cell(r, 5)
+                cell.hyperlink = f"https://wa.me/{n[1:]}?text={quote(text)}"
+                cell.font = Font(color="0563C1", underline="single")
+            ws.cell(r, 4).hyperlink = f"https://amolgotrich.com/?g={code}"
+            ws.cell(r, 6).alignment = Alignment(wrap_text=True, vertical="top")
+    for col, w in zip("ABCDEFGH", (8, 40, 16, 32, 18, 70, 8, 24)):
+        ws.column_dimensions[col].width = w
+    ws.freeze_panes = "A2"
+    ws.auto_filter.ref = ws.dimensions
+    wb.save(XLSX)
+    print(f"Wrote {XLSX} ({ws.max_row - 1} rows, kept {len(sent)} Sent? marks)")
 
 
 if __name__ == "__main__":
