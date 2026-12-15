@@ -1,0 +1,173 @@
+<!doctype html>
+<!-- Source for Amol-Richa-Wedding-Events.pdf. Rebuild with tools/build_events_pdf.sh -->
+<html><head><meta charset="utf-8"><title>Amol & Richa – Wedding Events</title>
+<style>
+@font-face{font-family:Script;src:url(../Z003-MediumItalic.otf)}
+@font-face{font-family:Corm;src:url(pdf-assets/Cormorant-Italic-400.ttf)}
+@font-face{font-family:Lora;src:url(pdf-assets/Lora-400.ttf)}
+@font-face{font-family:Lora;font-weight:600;src:url(pdf-assets/Lora-600.ttf)}
+@font-face{font-family:Yatra;src:url(../YatraOne-Regular.ttf)}
+@page{size:A4;margin:0}
+:root{--wine:#541323;--dark:#2c0b16;--gold:#b98947;--gold2:#e2b46a;--pale:#f3d69b;--cream:#fff8ec;--ink:#2e171c;--muted:#5a4044;--gold-ink:#86561c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:210mm;height:297mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:var(--wine);font-family:Lora,Georgia,serif;color:var(--ink)}
+.page{position:relative;width:210mm;height:297mm;padding:7mm;
+  background:radial-gradient(circle at 50% 0%,#6e1a2f 0%,#541323 45%,#3a0d19 100%)}
+.paper{position:relative;height:100%;background:var(--cream);
+  background-image:radial-gradient(circle at 50% 10%,#fffdf6 0%,#fff8ec 50%,#f8ead2 100%);
+  border-radius:2mm;padding:6.5mm 13mm 10mm;overflow:hidden;display:flex;flex-direction:column}
+.frame{position:absolute;inset:3mm;border:0.5mm solid var(--gold);border-radius:1.5mm;pointer-events:none}
+.frame::after{content:"";position:absolute;inset:1.2mm;border:0.2mm solid var(--gold)}
+.corner{position:absolute;width:30mm;height:30mm;opacity:.55;
+  background:url(pdf-assets/corner-mandala-gold.svg) center/contain no-repeat}
+.c1{top:-12mm;left:-12mm}.c2{top:-12mm;right:-12mm}.c3{bottom:-12mm;left:-12mm}.c4{bottom:-12mm;right:-12mm}
+
+header{text-align:center;position:relative}
+.ganesh{width:13mm;height:13mm;display:block;margin:0 auto .8mm}
+.invoc{font-family:Yatra;color:var(--wine);font-size:9pt;letter-spacing:.06em}
+.names{font-family:Script;color:var(--wine);font-size:34pt;line-height:1.0;margin-top:.5mm}
+.names i{font-family:Corm;font-size:19pt;color:var(--gold);padding:0 2mm;vertical-align:.35em}
+.sub{font-family:Corm;font-size:12.5pt;color:var(--muted)}
+.title{display:flex;align-items:center;justify-content:center;gap:4mm;margin-top:2mm}
+.title span{font-family:Lora;text-transform:uppercase;letter-spacing:.34em;font-size:9.5pt;color:var(--wine)}
+.rule{height:0.3mm;width:28mm;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule.r{transform:scaleX(-1)}
+.dia{width:2.2mm;height:2.2mm;background:var(--gold);transform:rotate(45deg)}
+
+.days{margin-top:3mm;display:flex;flex-direction:column;gap:2.6mm}
+.day{display:grid;grid-template-columns:58mm 1fr;gap:5mm;align-items:center;
+  background:rgba(255,255,255,.55);border:0.25mm solid rgba(185,137,71,.55);border-radius:3mm;
+  padding:2.8mm 5mm 2.8mm 2.8mm;position:relative;box-shadow:0 1mm 3mm rgba(84,19,35,.08)}
+.day.flip{padding:2.8mm 2.8mm 2.8mm 5mm;grid-template-columns:1fr 58mm}
+.day.flip .photo{order:2}
+.photo{width:58mm;aspect-ratio:764/508;border-radius:2.5mm;overflow:hidden;border:0.7mm solid var(--gold2);
+  box-shadow:0 0 0 0.6mm var(--cream),0 0 0 0.9mm var(--gold)}
+.photo img{width:100%;height:100%;object-fit:contain;display:block}
+.daynum{display:flex;align-items:baseline;gap:3mm}
+.big{font-family:Corm;font-size:28pt;line-height:.9;color:#a2702f}
+.date{font-family:Lora;font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.date b{display:block;color:var(--wine);font-weight:normal;letter-spacing:.24em}
+h2{font-family:Corm;font-weight:normal;font-size:16pt;color:var(--wine);margin:1mm 0 0;line-height:1.1}
+.hi{font-family:Yatra;font-size:8.5pt;color:var(--gold-ink);letter-spacing:.03em}
+ul{list-style:none;margin:1.2mm 0 1.2mm}
+li{display:flex;align-items:baseline;font-size:9.5pt;padding:.5mm 0}
+li .ev{color:var(--ink)}
+li .ev small{font-family:Yatra;color:var(--muted);font-size:7.5pt;margin-left:1.5mm}
+li .dots{flex:1;border-bottom:0.35mm dotted #a87a3c;margin:0 2.5mm;transform:translateY(-1mm)}
+li .hall{font-family:Lora;font-weight:600;font-size:8.4pt;letter-spacing:.02em;color:var(--gold-ink);margin-left:2.5mm;padding-left:2.5mm;border-left:0.35mm solid var(--gold);white-space:nowrap}
+li .t{font-family:Lora;color:var(--wine);font-size:9pt;white-space:nowrap}
+.venue{display:flex;gap:2mm;align-items:flex-start;font-size:8pt;color:var(--muted);border-top:0.25mm solid rgba(185,137,71,.4);padding-top:1.6mm}
+.venue svg{flex:none;width:3.4mm;height:3.4mm;margin-top:.1mm;stroke:var(--gold)}
+.venue b{color:var(--wine);font-weight:normal}
+
+.notes{margin-top:3mm;border:0.25mm solid rgba(185,137,71,.6);border-radius:3mm;
+  background:linear-gradient(180deg,rgba(243,214,155,.22),rgba(243,214,155,.08));padding:2.4mm 4mm 2.6mm;position:relative}
+.notes-h{position:absolute;top:-2.2mm;left:50%;transform:translateX(-50%);background:#fcf3e2;padding:0 3mm;
+  font-family:Lora;font-size:7.5pt;letter-spacing:.3em;text-transform:uppercase;color:var(--wine);white-space:nowrap}
+.notes-h span{font-family:'Annapurna SIL';letter-spacing:.05em;text-transform:none;color:var(--gold-ink);font-size:8.5pt}
+.note-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm;margin-top:.8mm}
+.note{display:flex;gap:2.2mm;align-items:flex-start}
+.note + .note{border-left:0.25mm solid rgba(185,137,71,.4);padding-left:3.5mm}
+.ico{flex:none;width:7.5mm;height:7.5mm;border-radius:50%;border:0.3mm solid var(--gold);display:grid;place-items:center;background:var(--cream)}
+.ico svg{width:4.4mm;height:4.4mm;stroke:var(--wine)}
+.note p{font-size:7.6pt;line-height:1.35;color:var(--ink)}
+.note p.nhi{font-family:'Annapurna SIL','Noto Sans Devanagari';font-size:8pt;line-height:1.4;color:var(--muted);margin-top:.6mm}
+.note b{font-weight:normal;color:var(--wine)}
+
+footer{margin-top:auto;text-align:center;position:relative;padding-top:2mm}
+.blessing{font-family:Corm;font-size:12pt;color:var(--wine);margin-bottom:1.6mm}
+.contacts{display:flex;justify-content:center;gap:7mm;font-size:7.6pt;color:var(--muted)}
+.contacts div b{display:block;color:var(--wine);font-weight:normal}
+.web{margin-top:1.6mm;font-size:7.2pt;letter-spacing:.3em;color:var(--gold-ink);text-transform:uppercase}
+</style></head>
+<body><div class="page"><div class="paper">
+<div class="frame"></div>
+<div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+
+<header>
+  <img class="ganesh" src="../ganesh-gold.webp" alt="">
+  <div class="invoc">॥ श्री गणेशाय नमः ॥</div>
+  <div class="names">Dr. Amol<i>weds</i>Dr. Richa</div>
+  <div class="sub">Yavatmal · 27 – 29 January 2027</div>
+  <div class="title"><div class="rule"></div><div class="dia"></div><span>Schedule of Events</span><div class="dia"></div><div class="rule r"></div></div>
+</header>
+
+<section class="days">
+  <article class="day">
+    <div class="photo"><img src="../portrait-edition/event-shaadi.webp" alt=""></div>
+    <div>
+      <div class="daynum"><span class="big">27</span><span class="date"><b>Wednesday</b>January 2027</span></div>
+      <h2>Mandap, Haldi, Mayan &amp; Baraat</h2>
+      <div class="hi">मंडप, हल्दी, मायन एवं बारात</div>
+      <ul>
+        <li><span class="ev">Mandap<small>मंडप</small></span><span class="dots"></span><span class="t">9:00 AM</span></li>
+        <li><span class="ev">Haldi<small>हल्दी</small></span><span class="dots"></span><span class="t">11:00 AM</span></li>
+        <li><span class="ev">Mayan<small>मायन</small></span><span class="dots"></span><span class="t">1:00 PM</span></li>
+        <li><span class="ev">Baarat Nikasi<small>बारात निकासी</small></span><span class="dots"></span><span class="t">4:00 PM</span></li>
+      </ul>
+      <div class="venue"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Our Residence, Pitruchaya</b> · Marwadi Chowk, Yavatmal</span></div>
+    </div>
+  </article>
+
+  <article class="day flip">
+    <div class="photo"><img src="../portrait-edition/event-reception.webp" alt=""></div>
+    <div>
+      <div class="daynum"><span class="big">28</span><span class="date"><b>Thursday</b>January 2027</span></div>
+      <h2>Engagement, Sangeet &amp; Reception</h2>
+      <div class="hi">सगाई, संगीत एवं स्वागत समारोह</div>
+      <ul>
+        <li><span class="ev">Engagement<small>सगाई</small></span><span class="hall">Pushpam Hall</span><span class="dots"></span><span class="t">11:00 AM</span></li>
+        <li><span class="ev">Sangeet<small>संगीत</small></span><span class="hall">Pushpam Hall</span><span class="dots"></span><span class="t">1:00 – 5:00 PM</span></li>
+        <li><span class="ev">Reception<small>स्वागत समारोह</small></span><span class="hall">Arsh Lawn</span><span class="dots"></span><span class="t">7:00 – 10:30 PM</span></li>
+      </ul>
+      <div class="venue"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Hotel Venetian</b> · Jamb Road, Yavatmal</span></div>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="photo"><img src="../portrait-edition/event-phera.webp" alt=""></div>
+    <div>
+      <div class="daynum"><span class="big">29</span><span class="date"><b>Friday</b>January 2027</span></div>
+      <h2>Baraat, Dwarchar &amp; Panigrahan</h2>
+      <div class="hi">बारात, द्वारचार एवं पाणिग्रहण</div>
+      <ul>
+        <li><span class="ev">Baraat &amp; Dwarchar<small>बारात एवं द्वारचार</small></span><span class="hall">Pushpam Hall</span><span class="dots"></span><span class="t">9:00 AM</span></li>
+        <li><span class="ev">Panigrahan<small>पाणिग्रहण</small></span><span class="hall">Pushpam Hall</span><span class="dots"></span><span class="t">12:00 PM</span></li>
+      </ul>
+      <div class="venue"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Hotel Venetian</b> · Jamb Road, Yavatmal</span></div>
+    </div>
+  </article>
+</section>
+
+<section class="notes">
+  <div class="notes-h">Kindly Note · <span>कृपया ध्यान दें</span></div>
+  <div class="note-grid">
+    <div class="note">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c-.8 1 .8 2-0 3M12 3.5c-.8 1 .8 2 0 3"/></svg></span>
+      <div><p>Milk, tea and coffee will be served from <b>6:00 AM to 11:00 PM</b>.</p>
+      <p class="nhi">दूध, चाय एवं कॉफ़ी सुबह ६:०० बजे से रात ११:०० बजे तक उपलब्ध रहेगी।</p></div>
+    </div>
+    <div class="note">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span>
+      <div><p>All events will begin at the <b>scheduled time</b>. Kindly be mindful of the time.</p>
+      <p class="nhi">सभी कार्यक्रम निर्धारित समय पर प्रारंभ होंगे। कृपया समय का ध्यान रखें।</p></div>
+    </div>
+    <div class="note">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3"/></svg></span>
+      <div><p>Please keep your <b>valuables and belongings</b> safe with you at all times.</p>
+      <p class="nhi">कृपया अपने कीमती सामान का स्वयं ध्यान रखें।</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="blessing">Your presence and blessings will make our celebrations complete</div>
+  <div class="contacts">
+    <div><b>Mrs. Vidya – Arun Gupta</b>93095 05288</div>
+    <div><b>Mrs. Sarla – Adv. Ashok Gupta</b>94221 69911</div>
+    <div><b>Mrs. Rita – Dr. Alok Gupta</b>99218 62111</div>
+  </div>
+  <div class="web">amolgotrich.com</div>
+</footer>
+</div></div></body></html>
