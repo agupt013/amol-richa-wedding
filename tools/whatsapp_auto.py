@@ -30,7 +30,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from whatsapp_links import MESSAGE, to_india  # noqa: E402
+from whatsapp_links import MESSAGE, message_for, to_india  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LINKS = ROOT / "guest-links.csv"
@@ -50,7 +50,7 @@ def load_jobs(only):
         if only and r["code"] not in only:
             continue
         name = r["name"].rsplit(",", 1)[0].strip()
-        text = MESSAGE.format(name=name, link=r["link"])
+        text = message_for(name, r["link"])
         for part in filter(None, (p.strip() for p in r["mobile"].split("/"))):
             n = to_india(part)
             if n:

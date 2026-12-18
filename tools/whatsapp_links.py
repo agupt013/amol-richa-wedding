@@ -35,6 +35,23 @@ Please open your invitation here:
 With warm regards,
 Sau. Sarla - Adv. Ashok Gupta and family, Yavatmal"""
 
+# Used instead of MESSAGE for reception-only links (?r=CODE).
+RECEPTION_MESSAGE = """Namaste {name},
+
+With great joy, we invite you to the wedding reception of Dr. Amol Gupta & Dr. Richa Gupta on Thursday, 28 January 2027, 7:00–10:30 PM at Hotel Venetian, Jamb Road, Yavatmal.
+
+Please open your invitation here:
+{link}
+
+With warm regards,
+Sau. Sarla - Adv. Ashok Gupta and family, Yavatmal"""
+
+
+def message_for(name, link):
+    """The invitation text for one guest: reception-only links get RECEPTION_MESSAGE."""
+    template = RECEPTION_MESSAGE if "?r=" in link else MESSAGE
+    return template.format(name=name, link=link)
+
 
 def to_india(num):
     """Return '+91XXXXXXXXXX' or None if it isn't a valid Indian mobile."""
@@ -66,7 +83,7 @@ def main():
         r["mobile"] = " / ".join(nums)
         good = [n for n in nums if n.startswith("+91")]
         name = r["name"].rsplit(",", 1)[0].strip()
-        text = MESSAGE.format(name=name, link=r["link"])
+        text = message_for(name, r["link"])
         items.append((r["code"], r["name"], good, text, r.get("source", "")))
 
     with LINKS.open("w", encoding=enc, newline="") as f:

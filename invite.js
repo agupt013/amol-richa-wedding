@@ -348,8 +348,17 @@ function parseCsv(text) {
   if (field || row.length) { row.push(field); rows.push(row); }
   return rows;
 }
+// ?g=CODE (guests.csv) opens the full wedding invitation.
+// ?r=CODE (reception-guests.csv) keeps the reception-only card, with the guest's name.
+// The reception card opens in English; the full invitation opens in Hindi.
+let languageChosen = false;
 const guestCode = recipientParams.get('g')?.trim().toLowerCase();
-const guestLookup = (guestCode && !hasRecipient) ? fetch('guests.csv', { cache: 'no-cache' })
+const receptionCode = recipientParams.get('r')?.trim().toLowerCase();
+const lookup = hasRecipient ? null
+  : guestCode ? { file: 'guests.csv', code: guestCode, wedding: true }
+  : receptionCode ? { file: 'reception-guests.csv', code: receptionCode, wedding: false }
+  : null;
+const guestLookup = lookup ? fetch(lookup.file, { cache: 'no-cache' })
     .then((response) => (response.ok ? response.text() : ''))
     .then((text) => {
       const [header = [], ...rows] = parseCsv(text.replace(/^﻿/, ''));
@@ -357,10 +366,19 @@ const guestLookup = (guestCode && !hasRecipient) ? fetch('guests.csv', { cache: 
       const codeIndex = column('code');
       const enIndex = column('name_en');
       const hiIndex = column('name_hi');
-      if (codeIndex < 0) return;
-      const guest = rows.find((cells) => cells[codeIndex]?.trim().toLowerCase() === guestCode);
-      if (!guest) return;
-      showWeddingInvitation();
+      const guest = codeIndex < 0 ? null
+        : rows.find((cells) => cells[codeIndex]?.trim().toLowerCase() === lookup.code);
+      if (!guest || !lookup.wedding) {
+        // A reception code, or a wedding code that wasn't found: the reception card in English.
+        if (!languageChosen && document.documentElement.lang !== 'en') {
+          document.documentElement.lang = 'en';
+          updateLanguage();
+          fitCoupleNames();
+        }
+        if (!guest) return;
+      } else {
+        showWeddingInvitation();
+      }
       recipientNames.en = cleanRecipient(guest[enIndex]);
       recipientNames.hi = cleanRecipient(guest[hiIndex]);
       if (!recipientNames.en && !recipientNames.hi) return;
@@ -411,6 +429,7 @@ function updateLanguage() {
   });
 }
 languageButtons.forEach((button) => button.addEventListener('click', () => {
+  languageChosen = true;
   document.documentElement.lang = button.dataset.language;
   updateLanguage();
   fitCoupleNames();

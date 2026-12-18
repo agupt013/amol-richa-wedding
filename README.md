@@ -66,7 +66,15 @@ amol,Dr. Amol Gupta,डॉ. अमोल गुप्ता
 "sharma",Mr. & Mrs. Sharma,श्री एवं श्रीमती शर्मा
 ```
 
-Then share `amolgotrich.com/?g=amol`. Codes are not case-sensitive. Wrap a name in double quotes if it contains a comma. Save the file as UTF-8 (in Excel: *CSV UTF-8*). Note that `guests.csv` is publicly viewable on the site.
+Then share `amolgotrich.com/?g=amol`. This opens the full wedding invitation (every event card) in Hindi. Codes are not case-sensitive.
+
+### Reception-only guest codes
+
+For guests invited only to the reception, add a row to `reception-guests.csv` (same columns as `guests.csv`) and share `amolgotrich.com/?r=CODE`. They see the reception card only, in English, with their name on the envelope. Keep reception codes different from the codes in `guests.csv`. The link with no code (`amolgotrich.com`) also shows the reception card in English, without a name. Guests can still switch language with the Hindi/English buttons.
+
+For WhatsApp, put the `?r=` link in the `link` column of `guest-links.csv`; `tools/whatsapp_links.py` then uses the reception message (`RECEPTION_MESSAGE`) for that guest.
+
+For both lists: wrap a name in double quotes if it contains a comma, and save the file as UTF-8 (in Excel: *CSV UTF-8*). Both files are publicly viewable on the site.
 
 ### Names in the link
 
