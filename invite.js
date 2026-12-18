@@ -165,7 +165,7 @@ function finishOpening() {
   firstCard.classList.remove('awaiting-letter');
   document.body.classList.remove('sealed');
   const linkedPage = [...invitation.querySelectorAll('.card-page')]
-    .find((page) => '#' + page.id === window.location.hash);
+    .find((page) => page.checkVisibility() && '#' + page.id === window.location.hash);
   const page = linkedPage ?? firstCard;
   page.querySelector('h1, h2').focus({ preventScroll: true });
   if (linkedPage) {
@@ -176,6 +176,7 @@ function finishOpening() {
 openButton.addEventListener('click', async () => {
   openButton.disabled = true;
   coverAction.disabled = true;
+  await guestLookup;
   invitation.inert = true;
   invitation.hidden = false;
   fitCoupleNames();
@@ -317,6 +318,14 @@ function updateRecipient() {
 }
 if (hasRecipient) turnButton.setAttribute('aria-describedby', 'envelope-recipient');
 
+// No guest code: a single reception invitation card. A guest code (or name
+// link) turns it into the full wedding invitation with every event card.
+function showWeddingInvitation() {
+  document.body.classList.remove('reception-mode');
+  fitCoupleNames();
+}
+if (hasRecipient) showWeddingInvitation();
+
 // Short guest links: ?g=CODE looks up names in guests.csv (columns: code, name_en, name_hi).
 function parseCsv(text) {
   const rows = [];
@@ -340,8 +349,7 @@ function parseCsv(text) {
   return rows;
 }
 const guestCode = recipientParams.get('g')?.trim().toLowerCase();
-if (guestCode && !hasRecipient) {
-  fetch('guests.csv', { cache: 'no-cache' })
+const guestLookup = (guestCode && !hasRecipient) ? fetch('guests.csv', { cache: 'no-cache' })
     .then((response) => (response.ok ? response.text() : ''))
     .then((text) => {
       const [header = [], ...rows] = parseCsv(text.replace(/^﻿/, ''));
@@ -352,14 +360,14 @@ if (guestCode && !hasRecipient) {
       if (codeIndex < 0) return;
       const guest = rows.find((cells) => cells[codeIndex]?.trim().toLowerCase() === guestCode);
       if (!guest) return;
+      showWeddingInvitation();
       recipientNames.en = cleanRecipient(guest[enIndex]);
       recipientNames.hi = cleanRecipient(guest[hiIndex]);
       if (!recipientNames.en && !recipientNames.hi) return;
       turnButton.setAttribute('aria-describedby', 'envelope-recipient');
       updateRecipient();
     })
-    .catch(() => {});
-}
+    .catch(() => {}) : Promise.resolve();
 
 const artwork = new URLSearchParams(window.location.search).get('art');
 if (artwork === 'original' || artwork === 'clean') {

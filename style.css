@@ -1240,3 +1240,15 @@ html[lang="hi"] .close-envelope { font-family: system-ui, sans-serif; }
   text-transform: uppercase; vertical-align: .08em;
 }
 html[lang="hi"] .venue .venue-label { letter-spacing: .02em; font-size: .86em; }
+
+/* Without a guest code the site is a single reception invitation card. */
+.reception-mode .wedding-only, body:not(.reception-mode) .reception-only { display: none !important; }
+.reception-details {
+  margin: 12px auto 0; padding-top: 10px; max-width: 30rem;
+  border-top: 1px solid #cfa86b55;
+  font-size: clamp(.82rem, 1.25vw, .92rem); line-height: 1.45;
+}
+.reception-details p { margin: 3px 0 0; }
+.reception-details .reception-date { color: #f2acaa; }
+.reception-details :is(.reception-time, .venue) { color: #ffe8ba; }
+.reception-details .venue-map { margin-top: 8px; }
