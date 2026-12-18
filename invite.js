@@ -1,3 +1,5 @@
+// The site's own folder, so guest lists and artwork load from both / and /reception/.
+const siteRoot = new URL('./', document.currentScript.src);
 const music = document.querySelector('#wedding-music');
 const musicToggle = document.querySelector('#music-toggle');
 const musicLabel = document.querySelector('#music-label');
@@ -358,7 +360,7 @@ const lookup = hasRecipient ? null
   : guestCode ? { file: 'guests.csv', code: guestCode, wedding: true }
   : receptionCode ? { file: 'reception-guests.csv', code: receptionCode, wedding: false }
   : null;
-const guestLookup = lookup ? fetch(lookup.file, { cache: 'no-cache' })
+const guestLookup = lookup ? fetch(new URL(lookup.file, siteRoot), { cache: 'no-cache' })
     .then((response) => (response.ok ? response.text() : ''))
     .then((text) => {
       const [header = [], ...rows] = parseCsv(text.replace(/^﻿/, ''));
@@ -391,7 +393,7 @@ const artwork = new URLSearchParams(window.location.search).get('art');
 if (artwork === 'original' || artwork === 'clean') {
   invitation.querySelectorAll('.schedule-photo img').forEach((photo) => {
     const filename = photo.getAttribute('src').split('/').pop();
-    photo.src = artwork + '/' + filename;
+    photo.src = new URL(artwork + '/' + filename, siteRoot).href;
   });
 }
 
